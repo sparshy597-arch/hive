@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive · AI team workspace</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3l11 6v14l-11 6-11-6V9z' fill='%23fafafa'/><path d='M16 10l5 3v6l-5 3-5-3v-6z' fill='%2309090b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><div class="grid"></div></div>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#fafafa"/><path d="M16 10l5 3v6l-5 3-5-3v-6z" fill="#09090b"/></svg><b>Hive</b><span>AI team workspace</span></div>
+  <div class="top-right">
+    <span class="engine" data-engine>…</span>
+    <button class="btn ghost sm" type="button" data-open-settings>Settings</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- LEFT -->
+  <aside class="side">
+    <form class="new" data-new>
+      <label for="goal" class="lbl">New mission</label>
+      <textarea id="goal" data-goal rows="5" placeholder="What should the team do? e.g. Plan and write a launch for my Android launcher app, with a landing page and a tweet thread."></textarea>
+      <p class="lbl sm">Team</p>
+      <div class="chips" data-team></div>
+      <button class="btn primary full" type="submit" data-launch>Launch mission</button>
+      <p class="err" data-err role="alert"></p>
+    </form>
+    <div class="examples">
+      <p class="lbl sm">Try one</p>
+      <button type="button" data-ex="Build a single-file pomodoro timer web app with a clean dark design, keyboard shortcuts and a short README.">Pomodoro web app</button>
+      <button type="button" data-ex="Plan a 4-week study schedule for learning Android development from zero, with weekly projects and a budget of zero rupees.">4-week Android study plan</button>
+      <button type="button" data-ex="Write a launch kit for Halo, an Apple TV-style home screen for Android TV: landing page copy, a 6-tweet thread, and a Reddit post.">Launch kit for Halo</button>
+    </div>
+    <div class="history">
+      <p class="lbl sm">Missions</p>
+      <ul data-history></ul>
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <main class="main">
+    <div class="empty" data-empty>
+      <div class="orb" aria-hidden="true">
+        <span class="o-ring r1"></span><span class="o-ring r2"></span>
+        <span class="o-dot" style="--c:#60a5fa;--a:0deg"></span><span class="o-dot" style="--c:#34d399;--a:60deg"></span><span class="o-dot" style="--c:#f472b6;--a:120deg"></span>
+        <span class="o-dot" style="--c:#fbbf24;--a:180deg"></span><span class="o-dot" style="--c:#a3e635;--a:240deg"></span><span class="o-dot" style="--c:#fb7185;--a:300deg"></span>
+        <svg viewBox="0 0 32 32" width="58" height="58"><path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#fafafa"/><path d="M16 10l5 3v6l-5 3-5-3v-6z" fill="#09090b"/></svg>
+      </div>
+      <h1>Give your team a mission</h1>
+      <p>Ava, the lead, plans it and splits it into tasks. Researcher, engineer, designer, writer and analyst work in parallel, the critic reviews, and Ava hands you one finished deliverable. You can watch every agent think and write live.</p>
+    </div>
+
+    <section class="mission" data-mission hidden>
+      <div class="m-head">
+        <div class="m-title">
+          <p class="m-status" data-status>Running</p>
+          <h2 data-mgoal></h2>
+        </div>
+        <div class="m-stats">
+          <div><span>Elapsed</span><b data-elapsed>0:00</b></div>
+          <div><span>Tasks</span><b data-taskcount>0/0</b></div>
+          <div><span>Tokens</span><b data-tokens>0</b></div>
+          <div><span>Files</span><b data-filecount>0</b></div>
+          <button class="btn danger sm" type="button" data-stop>Stop</button>
+        </div>
+      </div>
+      <div class="flow" data-flow aria-label="Mission progress"></div>
+      <div class="agents" data-agents></div>
+    </section>
+  </main>
+
+  <!-- RIGHT -->
+  <aside class="panel" data-panel hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="board">Board</button>
+      <button role="tab" aria-selected="false" data-tab="feed">Team chat <i data-feedcount></i></button>
+      <button role="tab" aria-selected="false" data-tab="files">Files</button>
+      <button role="tab" aria-selected="false" data-tab="result">Result</button>
+    </div>
+    <div class="tab-body" data-body="board"><div data-board></div></div>
+    <div class="tab-body" data-body="feed" hidden><ul class="feed" data-feed></ul></div>
+    <div class="tab-body" data-body="files" hidden><ul class="files" data-files></ul><button class="btn ghost sm" type="button" data-openfolder>Open folder</button></div>
+    <div class="tab-body" data-body="result" hidden><article class="md" data-result><p class="muted">The final deliverable appears here when the mission finishes.</p></article></div>
+  </aside>
+</div>
+
+<dialog class="modal" data-settings>
+  <form method="dialog" class="modal-in" data-settings-form>
+    <h3>Settings</h3>
+    <fieldset class="seg">
+      <legend class="lbl sm">Engine</legend>
+      <label><input type="radio" name="provider" value="claude"> Claude <small>best results</small></label>
+      <label><input type="radio" name="provider" value="ollama"> Ollama <small>free, offline</small></label>
+    </fieldset>
+    <div data-claude-opts>
+      <label class="lbl sm" for="cm">Claude model</label>
+      <select id="cm" name="claudeModel" data-cmodels></select>
+      <label class="lbl sm" for="ef">Effort</label>
+      <select id="ef" name="effort"><option value="low">Low: fastest, cheapest</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Extra high</option></select>
+      <label class="lbl sm" for="key">API key <span data-keystate class="muted"></span> <button type="button" class="link-btn" data-clearkey hidden>Clear</button></label>
+      <input id="key" name="apiKey" type="password" autocomplete="off" placeholder="sk-ant-… (stored only on this PC)">
+      <label class="lbl sm" for="cc">Agents working at once</label>
+      <select id="cc" name="concurrency"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+    </div>
+    <div data-ollama-opts>
+      <label class="lbl sm" for="om">Ollama model</label>
+      <select id="om" name="ollamaModel" data-omodels></select>
+      <p class="muted sm">Local models run one agent at a time and are much weaker than Claude.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn primary" value="save" data-save>Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal wide" data-viewer>
+  <div class="modal-in">
+    <div class="viewer-head"><h3 data-vtitle></h3><div class="viewer-actions"><a class="btn ghost sm" data-vdownload download>Download</a><button class="btn ghost sm" type="button" data-vclose>Close</button></div></div>
+    <pre class="viewer" data-vbody></pre>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
